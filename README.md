@@ -23,6 +23,10 @@ A minimal, zero-runtime-dependency MQTT 3.1.1 over WSS (`/mqtt`) broker for AskH
 
 > **Network note:** Best suited for overseas networks or environments with reliable international routing. Direct access to `*.workers.dev` from mainland China is generally unreachable.
 
+### Recovering from a missing-secret error
+
+If the first build reports missing `BROKER_USER` or `BROKER_PASS`, add both as encrypted production secrets under **Settings → Variables and Secrets**. Keep their values out of Git. If Cloudflare declines to retry the template build with a `seed_repo` error, push a new commit to the connected production branch to start a fresh build. After it succeeds, check that `/health` returns the AskHuman broker message, then run `AskHuman channel test ios` on the configured Mac.
+
 ### Sharing with multiple users (optional)
 
 Add a `USERS` secret containing a JSON object of additional accounts (merged with `BROKER_USER` / `BROKER_PASS`):
